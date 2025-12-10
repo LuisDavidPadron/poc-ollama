@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  ollama-app:
+    build: .
+    container_name: ollama-poc
+    volumes:
+      # Persist Ollama models between container restarts
+      - ollama-models:/root/.ollama
+    ports:
+      # Expose Ollama API port (optional, if you want to access it from host)
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=127.0.0.1:11435
+      - MODEL=gemma:2b
+    # Keep container running after script execution
+    # Remove this if you want container to stop after script runs
+    tty: true
+    stdin_open: true
+
+volumes:
+  ollama-models:
+
