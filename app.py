@@ -9,6 +9,20 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
 from ollama import chat
+import chromadb
+from chromadb.utils import embedding_functions
+
+SYSTEM = """Eres el asistente oficial del sitio ACME. Usa el contexto recuperado.
+Si no hay suficiente info, pídela o dirige a soporte (soporte@acme.com). No inventes.
+Responde breve y en español.
+"""
+
+embedder = embedding_functions.SentenceTransformerEmbeddingFunction(
+    model_name="all-MiniLM-L6-v2"
+)
+client = chromadb.PersistentClient(path="./chroma_db")
+col = client.get_or_create_collection("site", embedding_function=embedder)
+
 
 app = FastAPI(title="Ollama API", version="1.0.0")
 
@@ -22,9 +36,10 @@ class Message(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    model: Optional[str] = None
+    model: Optional[str] = "poc-sitebot"
     messages: List[Message]
     stream: Optional[bool] = False
+    k: int = 4
 
 
 class ChatResponse(BaseModel):
@@ -61,6 +76,33 @@ async def list_models():
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Error listing models: {str(e)}")
 
+@app.post("/chat-with-context")
+def chat_route(req: ChatRequest):
+    user_msg = req.messages[-1].content if req.messages else ""
+    try:
+        res = col.query(query_texts=[user_msg], n_results=req.k)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error en retrieval: {e}")
+
+    ctx = []
+    for txt, meta in zip(res["documents"][0], res["metadatas"][0]):
+        ctx.append(f"- {txt[:500]}... (fuente: {meta.get('url','')})")
+    context_block = "\n".join(ctx) or "(sin contexto recuperado)"
+
+    prompt = [
+        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": f"Contexto:\n{context_block}"},
+        {"role": "user", "content": user_msg},
+    ]
+    try:
+        out = chat(model=req.model, messages=prompt)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Ollama error: {e}")
+
+    return {
+        "answer": out.message.content,
+        "sources": [m.get("url") for m in res["metadatas"][0] if m.get("url")],
+    }
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(request: ChatRequest):

@@ -12,16 +12,18 @@ RUN curl -fsSL https://ollama.com/install.sh | sh
 WORKDIR /app
 
 # Default model (override with `docker run -e MODEL=...`)
-ENV MODEL=gemma:2b
+ENV MODEL=poc-sitebot
 
 # Copy requirements and install Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application code
-COPY index.py .
 COPY app.py .
 COPY start.sh .
+COPY Modelfile .
+COPY ingest.py .
+COPY site_chunks.json .
 
 # Make startup script executable
 RUN chmod +x start.sh

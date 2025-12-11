@@ -1,0 +1,4 @@
+[
+    {"id": "p1-0", "url": "https://acme.com/ayuda-y-soporte", "title": "FAQ", "text": "Pregunta... Respuesta..."},
+    {"id": "p2-0", "url": "https://acme.com/contactanos", "title": "Soporte", "text": "Contacta..."}
+]
