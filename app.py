@@ -12,9 +12,13 @@ from ollama import chat
 import chromadb
 from chromadb.utils import embedding_functions
 
-SYSTEM = """Eres el asistente oficial del sitio ACME. Usa el contexto recuperado.
-Si no hay suficiente info, pídela o dirige a soporte (soporte@acme.com). No inventes.
-Responde breve y en español.
+SYSTEM = """Eres el asistente oficial del sitio ACME.
+
+INSTRUCCIONES:
+1. LEE el contexto proporcionado abajo y RESPONDE usando esa información.
+2. Si la respuesta está en el contexto, úsala directamente.
+3. Responde en español, de forma clara y concisa.
+4. Solo si el contexto NO contiene la respuesta, dirige al usuario a soporte@acme.com.
 """
 
 embedder = embedding_functions.SentenceTransformerEmbeddingFunction(
