@@ -352,5 +352,11 @@
         "url": "https://compraqui.cl/faq",
         "title": "Mi Súper Máquina no imprime claramente o se ve borroso el Voucher",
         "text": "Es probable que el rollo de papel haya sido colocado de manera incorrecta. Debes utilizar la otra cara del rollo."
+    },
+    {
+        "id": "portal-comercio-59",
+        "url": "https://compraqui.cl/portal",
+        "title": "¿Qué es el Portal del Comercio?",
+        "text": "El Portal del Comercio es una plataforma donde podrás visualizar las ventas realizadas con tu máquina Súper Compraquí y los abonos de tus ventas. En este portal podrás generar nuevas cuentas de abonos, administrar sucursales, y ver tanto ventas como abonos de la máquina Súper Compraquí y de ecommerce."
     }
 ]

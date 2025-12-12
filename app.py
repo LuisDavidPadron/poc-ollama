@@ -17,7 +17,7 @@ SYSTEM = """Eres el asistente oficial de Compraquí, la solución de pagos de Ba
 INSTRUCCIONES:
 1. Lee el CONTEXTO proporcionado cuidadosamente.
 2. RESPONDE usando la información del contexto.
-3. Mantén la respuesta corta (1-2 oraciones).
+3. Mantén la respuesta corta (1-3 oraciones).
 4. No inventes información.
 5. Si el contexto no contiene la respuesta, responde: "Para más información visita www.compraqui.cl"
 """
@@ -44,7 +44,7 @@ class ChatRequest(BaseModel):
     model: Optional[str] = "poc-sitebot"
     messages: List[Message]
     stream: Optional[bool] = False
-    k: int = 4
+    k: int = 2
 
 
 class ChatResponse(BaseModel):
@@ -91,7 +91,7 @@ def chat_route(req: ChatRequest):
 
     ctx = []
     for txt, meta in zip(res["documents"][0], res["metadatas"][0]):
-        ctx.append(f"- {txt[:500]}... (fuente: {meta.get('url','')})")
+        ctx.append(f"- {txt[:300]} (fuente: {meta.get('url','')})")
     context_block = "\n".join(ctx) or "(sin contexto recuperado)"
 
     prompt = [
@@ -100,7 +100,7 @@ def chat_route(req: ChatRequest):
         {"role": "user", "content": user_msg},
     ]
     try:
-        out = chat(model=req.model, messages=prompt)
+        out = chat(model=req.model, messages=prompt, options={"num_predict": 150})
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Ollama error: {e}")
 
