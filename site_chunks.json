@@ -1,4 +1,356 @@
 [
-    {"id": "p1-0", "url": "https://acme.com/ayuda-y-soporte", "title": "FAQ", "text": "Pregunta... Respuesta..."},
-    {"id": "p2-0", "url": "https://acme.com/contactanos", "title": "Soporte", "text": "Contacta..."}
+    {
+        "id": "compraqui-1",
+        "url": "https://compraqui.cl/que-es",
+        "title": "¿Qué es Compraquí?",
+        "text": "Compraquí es la solución de BancoEstado, con la que podrás empezar a aceptar pagos con tarjetas de crédito y débito."
+    },
+    {
+        "id": "super-compraqui-2",
+        "url": "https://compraqui.cl/super-compraqui",
+        "title": "Descripción Súper Compraquí",
+        "text": "La máquina Súper Compraquí está basada en un sistema operativo Android inalámbrico que acepta pagos con tarjetas cuenta RUT de BancoEstado y tarjetas de débito, crédito y prepago, ya sea Visa o MasterCard, de cualquier banco nacional e internacional."
+    },
+    {
+        "id": "super-compraqui-beneficios-3",
+        "url": "https://compraqui.cl/super-compraqui",
+        "title": "Beneficios Súper Compraquí",
+        "text": "Beneficios de la Súper Compraquí: Dispositivo autónomo e inalámbrico. Conexión 3G, 4G y WiFi, la puedes llevar a donde quieras. Chip de datos incluido sin costo. Transacciones seguras con certificación PCI y respaldo de BancoEstado. Impresora térmica que imprime voucher o boleta. Voucher válido como boleta. Carga rápida con batería de larga duración. Sistema Android con procesador Quad-Core 1.4GHz. Panel de ventas y abonos disponible para Android, iOS y web."
+    },
+    {
+        "id": "precio-4",
+        "url": "https://compraqui.cl/precios",
+        "title": "¿Cuánto cuesta la Súper Compraquí?",
+        "text": "El valor de la máquina Súper Compraquí es de $159.900 (IVA incluido), este valor incluye su despacho a todo Chile. Variación sujeta a promociones publicadas en redes sociales o página web. Importante: Recuerda completar todo el proceso de compra, de lo contrario no recibirás tu dispositivo."
+    },
+    {
+        "id": "registro-compra-5",
+        "url": "https://compraqui.cl/como-comprar",
+        "title": "¿Cómo me registro y compro mi máquina?",
+        "text": "Para comprar tu máquina Compraquí debes ingresar a www.compraqui.cl, presionar el botón 'Súper Compraquí' y luego dar click en 'Comprar'. De esta forma podrás iniciar el proceso de registro y comprar tu Súper Compraquí en sencillos pasos."
+    },
+    {
+        "id": "contenido-caja-6",
+        "url": "https://compraqui.cl/que-incluye",
+        "title": "¿Qué viene en la caja?",
+        "text": "Al comprar tu máquina Compraquí recibirás un kit con: tu Súper Compraquí, material publicitario para tu negocio, el cargador de tu máquina y 10 rollos de papel para imprimir tus boletas o comprobantes de venta."
+    },
+    {
+        "id": "tarjetas-aceptadas-7",
+        "url": "https://compraqui.cl/tarjetas",
+        "title": "¿Cuáles son las tarjetas aceptadas?",
+        "text": "Con la Súper Compraquí podrás aceptar pagos con tarjetas de débito y crédito tanto Visa como Mastercard, de bancos nacionales y extranjeros, además de tarjetas CuentaRUT de BancoEstado."
+    },
+    {
+        "id": "requisitos-8",
+        "url": "https://compraqui.cl/requisitos",
+        "title": "¿Cuáles son los requisitos del servicio?",
+        "text": "Debes contar con una cuenta bancaria asociada al RUT que registres. No es necesario que sea exclusivamente de BancoEstado, puede ser de cualquier banco."
+    },
+    {
+        "id": "despacho-plazo-9",
+        "url": "https://compraqui.cl/despacho",
+        "title": "¿Cuándo llega mi Súper Compraquí?",
+        "text": "El plazo de entrega es de 5 días hábiles, desde la fecha en que se confirma tu compra. Los tiempos pueden variar dependiendo de la accesibilidad de la comuna de destino."
+    },
+    {
+        "id": "despacho-seguimiento-10",
+        "url": "https://compraqui.cl/despacho",
+        "title": "¿Cómo puedo saber el estado del despacho?",
+        "text": "Cuando despachemos tu Súper Compraquí recibirás un correo electrónico con el número de seguimiento de tu pedido. También puedes llamar al 800 171 049 y obtener la información en la opción 1."
+    },
+    {
+        "id": "despacho-direccion-11",
+        "url": "https://compraqui.cl/despacho",
+        "title": "¿Qué hago si tuve problemas con la dirección de envío?",
+        "text": "Si existe un error en la dirección registrada, puedes contactarnos enviándonos un correo electrónico a ayuda@compraqui.cl o llamarnos al 800 171 049 para indicarnos la dirección correcta."
+    },
+    {
+        "id": "uso-pagos-12",
+        "url": "https://compraqui.cl/uso",
+        "title": "¿Qué pagos acepta la Súper Compraquí?",
+        "text": "La Súper Compraquí acepta pagos con tarjeta Visa, Mastercard y billeteras digitales."
+    },
+    {
+        "id": "uso-activacion-13",
+        "url": "https://compraqui.cl/uso",
+        "title": "¿Cómo Activar la Súper Compraquí?",
+        "text": "La Súper Compraquí se activa al encender la máquina e ingresar a la aplicación Compraquí. Debes digitar el código de activación que recibirás en tu correo electrónico. Este código está compuesto de doce números que se entremezclan con el RUT registrado originalmente."
+    },
+    {
+        "id": "uso-anulacion-14",
+        "url": "https://compraqui.cl/uso",
+        "title": "¿Cómo anulo una transacción?",
+        "text": "Solo las tarjetas de crédito permiten anulaciones. La anulación la podrás realizar siempre que se realice durante el mismo día de la transacción original. Las transacciones con tarjetas de débito y tarjetas de pago con provisión de fondos no permiten anulación."
+    },
+    {
+        "id": "uso-problemas-15",
+        "url": "https://compraqui.cl/soporte",
+        "title": "¿Qué hago si mi Súper Compraquí tiene problemas?",
+        "text": "Debes comunicarte a nuestro centro de soporte llamando al 800 171 049 o escribirnos a nuestro correo electrónico ayuda@compraqui.cl o redes sociales, indicando el inconveniente que presenta tu Súper Compraquí."
+    },
+    {
+        "id": "anulacion-credito",
+        "url": "https://compraqui.cl/uso",
+        "title": "Anulación con tarjeta de crédito",
+        "text": "¿Cómo anulo una compra con crédito? Las tarjetas de crédito SÍ permiten anulaciones. La anulación debe realizarse el mismo día de la transacción original."
+    },
+    {
+        "id": "garantia-satisfaccion-16",
+        "url": "https://compraqui.cl/garantia",
+        "title": "Garantía de Satisfacción del servicio",
+        "text": "Una vez realizada la compra de tu Súper Compraquí, podrás hacer efectiva una garantía de satisfacción si no estás satisfecho con el servicio. Puedes devolver el dispositivo dentro de los 10 días posteriores a la fecha de entrega. Depositaremos el dinero de la compra dentro de un plazo de 10 días hábiles desde la recepción del dispositivo. Para hacer efectiva la garantía, envía un correo a ayuda@compraqui.cl o llama al 800 171 049."
+    },
+    {
+        "id": "garantia-tecnica-17",
+        "url": "https://compraqui.cl/garantia",
+        "title": "Garantía técnica",
+        "text": "Tu Súper Compraquí incluye una garantía técnica de 6 meses desde la fecha de entrega. Esta garantía cubre fallas de fábrica ante el servicio técnico y no aplica a desperfectos provocados por golpes, caídas o mal uso. Para hacer efectiva la garantía, envía un correo a ayuda@compraqui.cl o llama al 800 171 049."
+    },
+    {
+        "id": "garantia-rechazo-18",
+        "url": "https://compraqui.cl/garantia",
+        "title": "¿Qué hago si servicio técnico rechaza mi garantía?",
+        "text": "Si servicio técnico rechaza tu garantía, deberás ponerte en contacto con nosotros enviando un correo electrónico a ayuda@compraqui.cl o llamarnos al 800 171 049 (lunes a viernes, de 09:00 a 18:00)."
+    },
+    {
+        "id": "portal-acceso-19",
+        "url": "https://compraqui.cl/portal",
+        "title": "¿Cómo puedo acceder a mi panel de control?",
+        "text": "Tienes que ingresar a www.compraqui.cl y presionar en el botón 'Iniciar sesión', seleccionando 'Súper Compraquí', para luego ingresar con tus credenciales de Compraquí. En tu Portal podrás visualizar todas las transacciones de tu comercio, comprobar la evolución de tu negocio con resúmenes de venta detallados y administrar el dinero abonado a tu cuenta."
+    },
+    {
+        "id": "portal-cuenta-20",
+        "url": "https://compraqui.cl/portal",
+        "title": "¿Cómo puedo cambiar mi cuenta bancaria?",
+        "text": "Deberás ponerte en contacto con nosotros enviando un correo electrónico a ayuda@compraqui.cl o llamarnos al 800 171 049."
+    },
+    {
+        "id": "portal-reportes-21",
+        "url": "https://compraqui.cl/portal",
+        "title": "¿Cómo puedo descargar reportes de ventas?",
+        "text": "Debes ingresar a tu Portal del Comercio, presionar en el menú de Ventas o en el de Abonos y dar clic sobre Exportar para obtener el reporte. Una vez descargado el documento, tendrás acceso a la información en formato Excel."
+    },
+    {
+        "id": "portal-ventas-22",
+        "url": "https://compraqui.cl/portal",
+        "title": "¿Cómo puedo ver las ventas realizadas?",
+        "text": "Podrás visualizar las transacciones realizadas desde tu Súper Compraquí y en tu Portal del Comercio, y descargar el reporte en un archivo con formato Excel."
+    },
+    {
+        "id": "app-compraqui-23",
+        "url": "https://compraqui.cl/app",
+        "title": "Sobre la Aplicación Compraquí",
+        "text": "Al acceder a la aplicación Compraquí desde la Súper Compraquí, podrás realizar ventas, ver el historial de ventas y configurar tu comprobante de venta según requieras boleta afecta, exenta o comprobante de venta."
+    },
+    {
+        "id": "conexion-problemas-24",
+        "url": "https://compraqui.cl/soporte",
+        "title": "¿Qué pasa si tengo problemas de conexión?",
+        "text": "Debes revisar si tienes señal en Súper Compraquí y acceso a internet desde la sección Wi-Fi. Si realizaste lo indicado y tu problema de conexión persiste, contáctanos al 800 171 049 (lunes a viernes, de 09:00 a 18:00) para brindarte una asesoría más personalizada."
+    },
+    {
+        "id": "cuentas-abono-25",
+        "url": "https://compraqui.cl/costos",
+        "title": "Cuentas de abono aceptadas",
+        "text": "Nuestro servicio es compatible con cuentas bancarias de bancos nacionales. Aceptamos cuentas bancarias de todos los bancos que operan en Chile, no es necesario contar con una cuenta en BancoEstado. Si te registraste como empresa, la cuenta debe pertenecer a tu empresa. Si te registraste como persona natural, debe ser tu cuenta personal."
+    },
+    {
+        "id": "costos-servicio-26",
+        "url": "https://compraqui.cl/costos",
+        "title": "¿Cuáles son los costos del servicio?",
+        "text": "Con la Súper Compraquí sólo se te descuenta una comisión por cada venta que hagas usando tu máquina de tarjetas, sin cargos fijos mensuales, arriendos ni cobros escondidos."
+    },
+    {
+        "id": "comisiones-27",
+        "url": "https://compraqui.cl/costos",
+        "title": "¿Cuáles son las comisiones?",
+        "text": "Tenemos una comisión especial de lanzamiento: Tarjetas de Débito 1,49% + IVA, Tarjetas de Crédito 2,5% + IVA, Tarjetas Prepago 1,99% + IVA. Recibe el abono en 1 día hábil bancario. Compraquí procesa las transacciones y transfiere los fondos al segundo día hábil bancario contado desde la venta."
+    },
+    {
+        "id": "boleta-info-28",
+        "url": "https://compraqui.cl/boletas",
+        "title": "Comprobante válido como boleta",
+        "text": "De forma totalmente gratuita se informará a Servicio de Impuestos Internos las ventas que se realicen con la Súper Compraquí. El tipo de comprobante lo puedes seleccionar en el menú lateral desde la opción de configuración. Es responsabilidad de cada comercio informar al SII si emite boleta electrónica."
+    },
+    {
+        "id": "comprobantes-opciones-29",
+        "url": "https://compraqui.cl/boletas",
+        "title": "¿Qué opciones de comprobantes están disponibles?",
+        "text": "En la aplicación de tu Súper Compraquí podrás escoger: Boleta Afecta, Boleta Exenta o Comprobante de venta."
+    },
+    {
+        "id": "comprobante-asesoria-30",
+        "url": "https://compraqui.cl/boletas",
+        "title": "¿Los agentes de soporte pueden recomendar qué comprobante elegir?",
+        "text": "La elección del tipo de comprobante la tienes que revisar directamente con el SII, un asesor contable o el encargado de llevar la contabilidad de tu negocio."
+    },
+    {
+        "id": "boletas-existentes-31",
+        "url": "https://compraqui.cl/boletas",
+        "title": "¿Qué pasa si ya tengo un servicio de emisión de boletas?",
+        "text": "Puedes seguir utilizando tu proveedor de boletas electrónicas si deseas. Es responsabilidad de cada comercio informar al SII por medio de la Declaración de modelo de emisión."
+    },
+    {
+        "id": "ventas-sii-32",
+        "url": "https://compraqui.cl/boletas",
+        "title": "¿Cuánto tiempo pasa para que se vean reflejadas mis ventas en el SII?",
+        "text": "Registramos inmediatamente tus ventas y la información se refleja en el Servicio de Impuestos Internos en un plazo de tres días hábiles posteriores de la transacción."
+    },
+    {
+        "id": "folios-duplicidad-33",
+        "url": "https://compraqui.cl/boletas",
+        "title": "¿Qué pasará con los folios si emito boleta por efectivo aparte?",
+        "text": "Tienes dos opciones y la decisión debes informarla al SII. Puedes pedir que se omita la información de los pagos electrónicos y continuar con tu sistema de emisión de boletas, o informar que se utilizarán los dos sistemas."
+    },
+    {
+        "id": "registro-contabilidad-34",
+        "url": "https://compraqui.cl/boletas",
+        "title": "¿Queda un registro de las transacciones para mi contabilidad?",
+        "text": "Sí, podrás visualizar las transacciones realizadas desde tu Súper Compraquí y en tu Portal del Comercio."
+    },
+    {
+        "id": "boleta-honorarios-35",
+        "url": "https://compraqui.cl/boletas",
+        "title": "¿Qué opción tengo que seleccionar si emito Boleta de honorarios?",
+        "text": "Esa información la tienes que revisar directamente con el SII, un asesor contable o el encargado de llevar la contabilidad de tu negocio."
+    },
+    {
+        "id": "validacion-que-es-36",
+        "url": "https://compraqui.cl/validacion",
+        "title": "¿Qué es la validación de cuenta?",
+        "text": "La validación es el proceso donde tu cuenta Compraquí será verificada. Te solicitaremos documentación para verificar tu identidad, domicilio y negocio, con el fin de confirmar la información de tu negocio."
+    },
+    {
+        "id": "validacion-documentos-37",
+        "url": "https://compraqui.cl/validacion",
+        "title": "¿Qué documentos solicitan para la validación?",
+        "text": "Solicitamos foto de tu cédula de identidad, comprobante de domicilio (cuenta de servicio básico o contrato de arrendamiento firmado ante Notaría), y fotografías de tu negocio (fachada e interior)."
+    },
+    {
+        "id": "cambiar-giro-38",
+        "url": "https://compraqui.cl/validacion",
+        "title": "¿Puedo cambiar el giro actual de mi comercio?",
+        "text": "Sí, sólo debes contactarnos con la información de tu nuevo giro para realizar los cambios necesarios en tu registro de Compraquí."
+    },
+    {
+        "id": "giros-compatibles-39",
+        "url": "https://compraqui.cl/validacion",
+        "title": "¿Qué giros son compatibles con Compraquí?",
+        "text": "Nuestro servicio está disponible para empresas (SpA, SRL, E.I.R.L., S.A.) y para personas naturales que ejerzan una actividad comercial. No son compatibles: entretenimiento adulto, viajes/cruceros, seminarios de inversión, cobros/refinanciación, cirugía estética, apuestas/juegos de azar, armas, drogas, videntes, organizaciones políticas/religiosas, entre otros."
+    },
+    {
+        "id": "rubro-comercial-40",
+        "url": "https://compraqui.cl/validacion",
+        "title": "¿Cómo puedo saber mi rubro comercial?",
+        "text": "Si tienes dudas de tu rubro comercial asociado, llámanos al 800 171 049."
+    },
+    {
+        "id": "celular-necesario-41",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Necesito un celular para que funcione la Súper Máquina?",
+        "text": "No, es un dispositivo totalmente autónomo que no necesita un dispositivo adicional."
+    },
+    {
+        "id": "datos-moviles-42",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Tengo que pagar por los datos móviles?",
+        "text": "No tienes que pagar por los datos móviles de tu Súper Compraquí, nosotros nos hacemos cargo de ese gasto."
+    },
+    {
+        "id": "sin-datos-moviles-43",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Qué pasa si mi Súper Compraquí no recibe datos móviles?",
+        "text": "Apaga e inicia tu Súper Máquina presionando el botón en la sección lateral izquierda. También prueba conectando tu Súper Máquina a una red WiFi."
+    },
+    {
+        "id": "sin-wifi-44",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Qué pasa si mi Súper Máquina no recibe datos de una red WIFI?",
+        "text": "Apaga e inicia tu Súper Máquina presionando el botón lateral izquierdo. Prueba deshabilitando el WiFi para activar automáticamente los datos móviles, o reinicia el router de la red WiFi."
+    },
+    {
+        "id": "tarjetas-amex-45",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Acepta Tarjetas Amex?",
+        "text": "Actualmente la Súper máquina no acepta tarjetas de la marca Amex. De momento aceptamos tarjetas Visa, Maestro y Mastercard."
+    },
+    {
+        "id": "tarjetas-dinner-46",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Acepta Tarjetas Dinner?",
+        "text": "Actualmente la Súper máquina no acepta tarjetas de la marca Dinner. De momento aceptamos tarjetas Visa, Maestro y Mastercard."
+    },
+    {
+        "id": "papel-acabado-47",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Qué pasa si se me acaba el papel?",
+        "text": "Estamos desarrollando una solución para comprar papel mediante nuestro sitio web. De momento debe comprar los insumos de papel con otro proveedor de papelería."
+    },
+    {
+        "id": "papel-gratis-48",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Compraquí me regala el papel?",
+        "text": "Con la compra de la Súper Máquina Compraquí viene incluido un pack inicial de 10 rollos que serán entregados dentro de la caja."
+    },
+    {
+        "id": "papel-venta-49",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Compraquí vende los rollos de papel?",
+        "text": "De momento no, pero estamos trabajando para habilitar la opción de compra en el sitio privado."
+    },
+    {
+        "id": "sin-inicio-actividades-50",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Puedo obtener la máquina si no tengo inicio de actividades?",
+        "text": "Cualquier persona puede comprar la máquina, pero cada comercio pasa por un proceso de validación. Existe la posibilidad de ser aceptados o rechazados. En caso de rechazo, se realizará la devolución en un plazo máximo de 10 días hábiles."
+    },
+    {
+        "id": "papel-trancado-51",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Qué pasa si se me tranca el papel?",
+        "text": "Debes abrir el compartimiento del papel ubicado en la sección superior posterior y ajustar el rollo para destrabarlo."
+    },
+    {
+        "id": "codigo-activacion-52",
+        "url": "https://compraqui.cl/faq",
+        "title": "La máquina no reconoce mi código de activación",
+        "text": "Debes contactarnos escribiendo a ayuda@compraqui.cl o llamando al 800 171 049."
+    },
+    {
+        "id": "documentos-segunda-maquina-53",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Tengo que enviar documentos de nuevo si compro otra máquina?",
+        "text": "No es necesario subir la información nuevamente. Puede presionar enviar al final del formulario y cruzaremos la información internamente. Debe estar registrado en ambos productos con el mismo rubro."
+    },
+    {
+        "id": "cobro-comision-54",
+        "url": "https://compraqui.cl/costos",
+        "title": "¿Cómo se realiza el cobro de la comisión?",
+        "text": "El cobro por la comisión se realiza de manera automática. Al momento de recibir tus abonos, ya se habrá descontado la comisión por transacción."
+    },
+    {
+        "id": "tiempo-validacion-55",
+        "url": "https://compraqui.cl/validacion",
+        "title": "¿Cuánto se demora en validar mi documentación?",
+        "text": "La validación de la documentación es de 3 días hábiles posteriores a la compra. Este plazo es estimado y dependerá del análisis de los documentos enviados."
+    },
+    {
+        "id": "tinta-impresora-56",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Tengo que comprar tinta para la impresora?",
+        "text": "No, la Súper Compraquí cuenta con una impresora térmica que no necesita tinta o tóner para funcionar."
+    },
+    {
+        "id": "costo-despacho-57",
+        "url": "https://compraqui.cl/faq",
+        "title": "¿Tengo que pagar el costo del despacho?",
+        "text": "No, el costo del despacho es gratuito con la compra de la Súper Máquina."
+    },
+    {
+        "id": "voucher-borroso-58",
+        "url": "https://compraqui.cl/faq",
+        "title": "Mi Súper Máquina no imprime claramente o se ve borroso el Voucher",
+        "text": "Es probable que el rollo de papel haya sido colocado de manera incorrecta. Debes utilizar la otra cara del rollo."
+    }
 ]

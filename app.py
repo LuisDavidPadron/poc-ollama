@@ -12,9 +12,14 @@ from ollama import chat
 import chromadb
 from chromadb.utils import embedding_functions
 
-SYSTEM = """Eres el asistente oficial del sitio ACME. Usa el contexto recuperado.
-Si no hay suficiente info, pídela o dirige a soporte (soporte@acme.com). No inventes.
-Responde breve y en español.
+SYSTEM = """Eres el asistente oficial de Compraquí, la solución de pagos de BancoEstado.
+
+INSTRUCCIONES:
+1. Lee el CONTEXTO proporcionado cuidadosamente.
+2. RESPONDE usando la información del contexto.
+3. Mantén la respuesta corta (1-2 oraciones).
+4. No inventes información.
+5. Si el contexto no contiene la respuesta, responde: "Para más información visita www.compraqui.cl"
 """
 
 embedder = embedding_functions.SentenceTransformerEmbeddingFunction(
@@ -102,6 +107,7 @@ def chat_route(req: ChatRequest):
     return {
         "answer": out.message.content,
         "sources": [m.get("url") for m in res["metadatas"][0] if m.get("url")],
+        "debug_context": context_block,
     }
 
 @app.post("/chat", response_model=ChatResponse)

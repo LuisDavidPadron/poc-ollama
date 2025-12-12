@@ -12,7 +12,7 @@ services:
       - "11434:11434"
     environment:
       - OLLAMA_HOST=127.0.0.1:11435
-      - MODEL=gemma:2b
+      - MODEL=llama3.2:3b
     # Keep container running after script execution
     # Remove this if you want container to stop after script runs
     tty: true
@@ -20,4 +20,5 @@ services:
 
 volumes:
   ollama-models:
+
 
