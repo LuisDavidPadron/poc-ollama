@@ -6,6 +6,7 @@ if "OLLAMA_HOST" not in os.environ:
     os.environ["OLLAMA_HOST"] = "127.0.0.1:11435"
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List, Optional
 from ollama import chat
@@ -28,8 +29,16 @@ embedder = embedding_functions.SentenceTransformerEmbeddingFunction(
 client = chromadb.PersistentClient(path="./chroma_db")
 col = client.get_or_create_collection("site", embedding_function=embedder)
 
-
 app = FastAPI(title="Ollama API", version="1.0.0")
+
+# Configure CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins. For production, specify exact origins: ["https://example.com"]
+    allow_credentials=False,  # Must be False when using allow_origins=["*"]
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],  # Explicitly include OPTIONS for preflight
+    allow_headers=["*"],  # Allows all headers
+)
 
 # Get default model from environment variable
 DEFAULT_MODEL = os.getenv("MODEL", "gemma:2b")
@@ -82,7 +91,7 @@ async def list_models():
         raise HTTPException(status_code=500, detail=f"Error listing models: {str(e)}")
 
 @app.post("/chat-with-context")
-def chat_route(req: ChatRequest):
+async def chat_route(req: ChatRequest):
     user_msg = req.messages[-1].content if req.messages else ""
     try:
         res = col.query(query_texts=[user_msg], n_results=req.k)
@@ -112,37 +121,13 @@ def chat_route(req: ChatRequest):
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(request: ChatRequest):
-    """
-    Chat endpoint compatible with Ollama API format
-    """
-    try:
-        # Use provided model or default
-        model = request.model or DEFAULT_MODEL
-        
-        # Convert messages to the format expected by ollama
-        messages = [{"role": msg.role, "content": msg.content} for msg in request.messages]
-        
-        # Call Ollama
-        response = chat(model=model, messages=messages)
-        
-        # Return response in Ollama API format
-        return {
-            "model": model,
-            "message": {
-                "role": response.message.role,
-                "content": response.message.content
-            },
-            "done": True
-        }
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error processing chat: {str(e)}")
-
+    """Alternative endpoint for chat"""
+    return await chat_route(request)
 
 @app.post("/api/chat")
 async def api_chat(request: ChatRequest):
     """Alternative endpoint for chat"""
     return await chat_endpoint(request)
-
 
 if __name__ == "__main__":
     import uvicorn
