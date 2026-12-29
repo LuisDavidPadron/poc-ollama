@@ -1,33 +1,24 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
 
-# Install Ollama
-RUN apt-get update && apt-get install -y \
-    curl \
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates zstd \
     && rm -rf /var/lib/apt/lists/*
 
-# Download and install Ollama
 RUN curl -fsSL https://ollama.com/install.sh | sh
 
-# Set working directory
 WORKDIR /app
 
-# Default model (override with `docker run -e MODEL=...`)
-ENV MODEL=poc-sitebot
+ENV BASE_MODEL=llama3.2:3b \
+    CHAT_MODEL=poc-sitebot \
+    PYTHONUNBUFFERED=1
 
-# Copy requirements and install Python dependencies
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
-COPY app.py .
-COPY start.sh .
-COPY Modelfile .
-COPY ingest.py .
-COPY site_chunks.json .
+# Incluye el modelo de embeddings en la imagen para no descargarlo al iniciar.
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-small')"
 
-# Make startup script executable
-RUN chmod +x start.sh
+COPY app.py ingest.py retrieval.py Modelfile site_chunks.json start.sh ./
 
-# Start Ollama service and download model, then run the script
-CMD ["./start.sh"]
-
+EXPOSE 11434
+CMD ["bash", "./start.sh"]
