@@ -1,0 +1,200 @@
+[
+  {
+    "id": "servicio-que-es",
+    "url": "https://example.com/ciclopuente/servicio",
+    "title": "¿Qué es Ciclopuente?",
+    "text": "Ciclopuente es un servicio ficticio de arriendo mensual de bicicletas eléctricas para moverse por la ciudad."
+  },
+  {
+    "id": "servicio-incluye",
+    "url": "https://example.com/ciclopuente/servicio",
+    "title": "¿Qué incluye cada bicicleta?",
+    "text": "Se entrega con casco, candado en U, cargador y luces delanteras y traseras."
+  },
+  {
+    "id": "bici-autonomia",
+    "url": "https://example.com/ciclopuente/producto",
+    "title": "¿Cuántos kilómetros puedo recorrer con una carga?",
+    "text": "Rinde hasta 60 kilómetros."
+  },
+  {
+    "id": "bici-carga",
+    "url": "https://example.com/ciclopuente/producto",
+    "title": "¿Cuánto demora en cargarse la batería?",
+    "text": "Toma 4 horas en un enchufe doméstico."
+  },
+  {
+    "id": "bici-velocidad",
+    "url": "https://example.com/ciclopuente/producto",
+    "title": "¿Cuál es la velocidad máxima asistida?",
+    "text": "El motor de la bicicleta Ciclopuente asiste el pedaleo hasta 25 km/h."
+  },
+  {
+    "id": "bici-peso",
+    "url": "https://example.com/ciclopuente/producto",
+    "title": "¿Cuánto pesa la bicicleta y cuánto soporta?",
+    "text": "La bicicleta Ciclopuente pesa 22 kilos y soporta hasta 110 kilos de carga total."
+  },
+  {
+    "id": "plan-mensual",
+    "url": "https://example.com/ciclopuente/planes",
+    "title": "¿Cuánto cuesta el plan mensual?",
+    "text": "El plan mensual de Ciclopuente cuesta $39.990 al mes, IVA incluido. Cubre una bicicleta, el mantenimiento y el seguro contra robo."
+  },
+  {
+    "id": "plan-anual",
+    "url": "https://example.com/ciclopuente/planes",
+    "title": "¿Hay descuento por pagar un año?",
+    "text": "Obtienes un 15 % de descuento sobre el valor mensual."
+  },
+  {
+    "id": "plan-deposito",
+    "url": "https://example.com/ciclopuente/planes",
+    "title": "¿Piden un depósito de garantía?",
+    "text": "Son $50.000, que se devuelven al entregarla en buen estado."
+  },
+  {
+    "id": "pagos-medios",
+    "url": "https://example.com/ciclopuente/pagos",
+    "title": "¿Qué medios de pago acepta Ciclopuente?",
+    "text": "Ciclopuente acepta pagos con tarjetas de débito y crédito Visa y Mastercard, y con transferencia bancaria para el plan anual. No acepta efectivo."
+  },
+  {
+    "id": "pagos-cobro",
+    "url": "https://example.com/ciclopuente/pagos",
+    "title": "¿Cuándo se cobra la mensualidad?",
+    "text": "Automáticamente cada mes en esa misma fecha."
+  },
+  {
+    "id": "pagos-comprobante",
+    "url": "https://example.com/ciclopuente/pagos",
+    "title": "¿Dónde descargo mis comprobantes de pago?",
+    "text": "En la app, dentro del menú Cuenta > Pagos."
+  },
+  {
+    "id": "registro-requisitos",
+    "url": "https://example.com/ciclopuente/registro",
+    "title": "¿Qué requisitos hay para contratar?",
+    "text": "Para contratar Ciclopuente debes tener 18 años o más, un documento de identidad vigente y una dirección en la zona de cobertura."
+  },
+  {
+    "id": "registro-pasos",
+    "url": "https://example.com/ciclopuente/registro",
+    "title": "¿Cómo me registro?",
+    "text": "Para registrarte en Ciclopuente, crea una cuenta en la app, valida tu documento de identidad, elige un plan y agrega un medio de pago."
+  },
+  {
+    "id": "registro-cobertura",
+    "url": "https://example.com/ciclopuente/registro",
+    "title": "¿En qué ciudades funciona Ciclopuente?",
+    "text": "Ciclopuente funciona en la ciudad ficticia de Puerto Ejemplo y en sus comunas aledañas."
+  },
+  {
+    "id": "entrega-plazo",
+    "url": "https://example.com/ciclopuente/entrega",
+    "title": "¿Cuándo recibo mi bicicleta?",
+    "text": "Dentro de 2 días hábiles."
+  },
+  {
+    "id": "entrega-costo",
+    "url": "https://example.com/ciclopuente/entrega",
+    "title": "¿La entrega a domicilio tiene costo?",
+    "text": "No, es gratis."
+  },
+  {
+    "id": "entrega-cambio",
+    "url": "https://example.com/ciclopuente/entrega",
+    "title": "¿Cómo cambio la dirección de entrega?",
+    "text": "Solo escribe a ayuda@example.com o llama al 600 000 0000."
+  },
+  {
+    "id": "uso-desbloqueo",
+    "url": "https://example.com/ciclopuente/uso",
+    "title": "¿Cómo enciendo la bicicleta?",
+    "text": "Para encender la bicicleta Ciclopuente, abre la app, vincúlala por Bluetooth y mantén presionado el botón del manubrio durante 3 segundos."
+  },
+  {
+    "id": "uso-app",
+    "url": "https://example.com/ciclopuente/uso",
+    "title": "¿Qué puedo hacer en la app?",
+    "text": "En la app de Ciclopuente puedes ver el nivel de batería, revisar tus recorridos, agendar mantenimientos y gestionar tus pagos."
+  },
+  {
+    "id": "uso-lluvia",
+    "url": "https://example.com/ciclopuente/uso",
+    "title": "¿Puedo usar la bicicleta con lluvia?",
+    "text": "La bicicleta Ciclopuente resiste la lluvia moderada, pero no debe sumergirse ni lavarse con agua a presión."
+  },
+  {
+    "id": "mantencion-frecuencia",
+    "url": "https://example.com/ciclopuente/mantencion",
+    "title": "¿Cada cuánto se hace el mantenimiento?",
+    "text": "El mantenimiento de la bicicleta Ciclopuente se hace cada 3 meses y está incluido en el plan. Se agenda desde la app."
+  },
+  {
+    "id": "mantencion-pinchazo",
+    "url": "https://example.com/ciclopuente/mantencion",
+    "title": "¿Qué hago si se pincha una rueda?",
+    "text": "Si se pincha una rueda de tu bicicleta Ciclopuente, repórtalo en la app desde Soporte > Pinchazo y un técnico irá a repararla sin costo dentro de 24 horas."
+  },
+  {
+    "id": "mantencion-falla",
+    "url": "https://example.com/ciclopuente/mantencion",
+    "title": "¿Qué pasa si la bicicleta deja de funcionar?",
+    "text": "Si tu bicicleta Ciclopuente deja de funcionar, repórtalo en la app. Si la falla no se resuelve en 48 horas, recibes una bicicleta de reemplazo."
+  },
+  {
+    "id": "seguro-robo",
+    "url": "https://example.com/ciclopuente/seguro",
+    "title": "¿Qué hago si me roban la bicicleta?",
+    "text": "Si te roban la bicicleta Ciclopuente, presenta una denuncia policial y escribe a ayuda@example.com o llama al 600 000 0000 dentro de 48 horas. El seguro incluido en el plan cubre el robo con denuncia."
+  },
+  {
+    "id": "seguro-danos",
+    "url": "https://example.com/ciclopuente/seguro",
+    "title": "¿Quién paga los daños por mal uso?",
+    "text": "Los paga el usuario."
+  },
+  {
+    "id": "cancelacion-plan",
+    "url": "https://example.com/ciclopuente/cancelacion",
+    "title": "¿Cómo cancelo mi suscripción?",
+    "text": "Para cancelar tu suscripción de Ciclopuente, entra en la app a Cuenta > Plan y elige Cancelar. Luego agenda el retiro de la bicicleta."
+  },
+  {
+    "id": "cancelacion-reembolso",
+    "url": "https://example.com/ciclopuente/cancelacion",
+    "title": "¿Devuelven el dinero si cancelo antes?",
+    "text": "Si cancelas Ciclopuente durante los primeros 7 días, se reembolsa la mensualidad completa. Después de ese plazo no hay reembolso del mes en curso."
+  },
+  {
+    "id": "cancelacion-retiro",
+    "url": "https://example.com/ciclopuente/cancelacion",
+    "title": "¿Debo llevar yo la bicicleta al terminar el plan?",
+    "text": "No, la retiramos gratis."
+  },
+  {
+    "id": "cuenta-cambiar-tarjeta",
+    "url": "https://example.com/ciclopuente/cuenta",
+    "title": "¿Cómo cambio la tarjeta de cobro?",
+    "text": "Entra a Cuenta > Pagos."
+  },
+  {
+    "id": "soporte-contacto",
+    "url": "https://example.com/ciclopuente/soporte",
+    "title": "¿Cómo contacto a soporte de Ciclopuente y en qué horario atiende?",
+    "text": "Atendemos de lunes a sábado, de 08:00 a 20:00, en el 600 000 0000 y en ayuda@example.com."
+  },
+  {
+    "id": "pagos-medios-2",
+    "url": "https://example.com/ciclopuente/pagos",
+    "title": "Pagos aceptados",
+    "text": "Aceptamos Visa y Mastercard."
+  },
+  {
+    "id": "plan-mensual-2",
+    "url": "https://example.com/ciclopuente/planes",
+    "title": "Precio",
+    "text": "El plan mensual cuesta $39.990."
+  }
+]

@@ -1,137 +1,124 @@
-# Ollama Docker POC - API REST
+# Asistente RAG local con Ollama y ChromaDB
 
-Este proyecto demuestra cómo descargar y usar modelos de Ollama dentro de un contenedor Docker, exponiendo una API REST en el puerto 11434.
+Esta prueba de concepto responde preguntas sobre un servicio usando únicamente sus preguntas frecuentes. Busca los documentos más relacionados con cada pregunta y se los entrega a un modelo de lenguaje que corre en local.
 
-## Setup
+Los datos son ficticios: Ciclopuente es un servicio inventado de arriendo de bicicletas eléctricas y sus enlaces apuntan a `example.com`.
 
-### Opción 1: Usando Docker Compose (Recomendado)
+## Cómo funciona
 
-1. Construir y ejecutar el contenedor:
+1. `site_chunks.json` contiene las preguntas frecuentes. Cada entrada trata un solo tema y se entiende por sí sola.
+2. `retrieval.py` convierte el título, el texto y los sinónimos de cada entrada en vectores con `intfloat/multilingual-e5-small`, y los guarda en ChromaDB.
+3. Cuando llega una pregunta, la API recupera las 3 entradas más parecidas.
+4. `app.py` envía la pregunta y esas entradas completas a `llama3.2:3b` mediante Ollama.
+5. La respuesta incluye las fuentes usadas. Si el tema no está en los documentos, el asistente lo deriva al sitio del servicio.
 
-```bash
-docker-compose up --build
+El índice se reconstruye automáticamente cuando cambia `site_chunks.json`.
+
+## Formato de los documentos
+
+```json
+{
+  "id": "plan-anual",
+  "category": "planes",
+  "title": "¿Hay descuento por pagar un año?",
+  "text": "Si pagas el plan anual de Ciclopuente por adelantado, obtienes un 15 % de descuento sobre el valor mensual.",
+  "aliases": ["promoción anual"],
+  "url": "https://example.com/ciclopuente/planes",
+  "updated_at": "2026-12-28"
+}
 ```
 
-2. La API estará disponible en `http://localhost:11434`
+`aliases` guarda otras formas de nombrar el tema para mejorar la búsqueda. `updated_at` indica cuándo se revisó el dato.
 
-### Opción 2: Usando Docker directamente
-
-1. Construir la imagen:
+## Ejecutar con Docker
 
 ```bash
-docker build -t ollama-poc .
+docker compose up --build
 ```
 
-2. Ejecutar el contenedor:
+El primer inicio descarga el modelo `llama3.2:3b`. Los modelos y el índice quedan en volúmenes de Docker.
+
+La API queda en `http://localhost:11434` y la documentación interactiva en `http://localhost:11434/docs`.
+
+## Usar la API
 
 ```bash
-docker run --rm -v ollama-models:/root/.ollama -p 11434:11434 ollama-poc
-```
-
-Para cambiar el modelo por defecto, usa la variable de entorno `MODEL`:
-
-```bash
-MODEL=gemma:7b docker-compose up --build
-```
-
-## API Endpoints
-
-### GET `/`
-
-Información sobre la API y endpoints disponibles
-
-```bash
-curl http://localhost:11434/
-```
-
-### GET `/health`
-
-Health check del servicio
-
-```bash
-curl http://localhost:11434/health
-```
-
-### GET `/models`
-
-Lista los modelos disponibles en Ollama
-
-```bash
-curl http://localhost:11434/models
-```
-
-### POST `/chat`
-
-Endpoint principal para enviar mensajes de chat
-
-```bash
-curl -X POST http://localhost:11434/chat \
+curl -X POST http://localhost:11434/chat-with-context \
   -H "Content-Type: application/json" \
-  -d '{
-    "model": "gemma:2b",
-    "messages": [
-      {
-        "role": "user",
-        "content": "¿Por qué el cielo es azul?"
-      }
-    ]
-  }'
+  -d '{"messages": [{"role": "user", "content": "Tengo 17 años, ¿puedo contratar?"}]}'
 ```
 
-### POST `/api/chat`
+Ejemplo de respuesta:
 
-Endpoint alternativo (mismo comportamiento que `/chat`)
-
-```bash
-curl -X POST http://localhost:11434/api/chat \
-  -H "Content-Type: application/json" \
-  -d '{
-    "messages": [
-      {
-        "role": "user",
-        "content": "Hola, ¿cómo estás?"
-      }
-    ]
-  }'
-```
-
-**Nota**: Si no especificas el `model` en la petición, se usará el modelo por defecto configurado en `MODEL`.
-
-## Documentación Interactiva
-
-Una vez que la API esté corriendo, puedes acceder a la documentación interactiva de FastAPI:
-
-- **Swagger UI**: http://localhost:11434/docs
-- **ReDoc**: http://localhost:11434/redoc
-
-## Ejemplo de Uso con Python
-
-```python
-import requests
-
-response = requests.post(
-    "http://localhost:11434/chat",
-    json={
-        "model": "gemma:2b",
-        "messages": [
-            {"role": "user", "content": "Explícame qué es Python"}
-        ]
+```json
+{
+  "answer": "No, no puedes contratar en Ciclopuente ya que debes tener 18 años o más.",
+  "sources": [
+    {
+      "id": "registro-requisitos",
+      "title": "¿Qué requisitos hay para contratar?",
+      "url": "https://example.com/ciclopuente/registro"
+    },
+    {
+      "id": "plan-anual",
+      "title": "¿Hay descuento por pagar un año?",
+      "url": "https://example.com/ciclopuente/planes"
+    },
+    {
+      "id": "registro-pasos",
+      "title": "¿Cómo me registro?",
+      "url": "https://example.com/ciclopuente/registro"
     }
-)
-
-print(response.json()["message"]["content"])
+  ]
+}
 ```
 
-## Cómo Funciona
+`/chat` y `/api/chat` usan el mismo flujo. El campo opcional `k` define cuántos documentos se recuperan, entre 1 y 5. El modelo lo fija el servidor con `CHAT_MODEL`.
 
-1. **Dockerfile**: Configura un entorno Python, instala Ollama y descarga el modelo durante el inicio del contenedor
-2. **Volumen persistente**: Los modelos se almacenan en un volumen de Docker (`ollama-models`) para que persistan entre reinicios del contenedor
-3. **Descarga automática**: El modelo se descarga automáticamente cuando el contenedor inicia
-4. **API REST**: FastAPI expone endpoints REST en el puerto 11434 que se conectan a Ollama
+Con `DEBUG_CONTEXT=true`, activado en `docker-compose.yml`, la respuesta agrega el contexto enviado al modelo. `CORS_ORIGINS` acepta una lista de orígenes separados por comas.
 
-## Notas
+También están disponibles `GET /`, `GET /health` y `GET /models`.
 
-- Los modelos se descargan dentro del contenedor y se almacenan en `/root/.ollama`
-- El volumen de Docker asegura que los modelos persistan incluso si eliminas el contenedor
-- El servicio Ollama corre en segundo plano dentro del contenedor
-- La API está disponible en el puerto 11434 tanto dentro como fuera del contenedor
+## Evaluación
+
+`eval/questions.json` tiene 30 preguntas sobre el servicio, escritas con palabras distintas a las de los documentos, y 6 preguntas fuera de tema.
+
+```bash
+pip install -r requirements-dev.txt
+python -m eval.evaluate
+```
+
+La configuración anterior indexaba solo el campo `text` con `all-MiniLM-L6-v2`. `eval/baseline_chunks.json` reproduce ese formato sobre los mismos datos ficticios, con respuestas que dependen del título y entradas duplicadas.
+
+| Configuración | Top 1 | Top 3 |
+| --- | --- | --- |
+| Anterior | 5/30 | 10/30 |
+| Actual | 24/30 | 27/30 |
+
+Top 1 cuenta las preguntas cuya entrada correcta salió primera, y Top 3 las que la incluyeron entre las tres primeras.
+
+Para evaluar también las respuestas, levanta la API y ejecuta:
+
+```bash
+python -m eval.evaluate --api http://localhost:11434
+```
+
+En una ejecución local con `llama3.2:3b` sobre CPU de 4 núcleos:
+
+- 28 de 30 respuestas incluyeron el dato esperado.
+- 6 de 6 preguntas fuera de tema fueron derivadas al sitio.
+- La latencia mediana por pregunta fue de 4,6 segundos.
+
+### Limitaciones
+
+- El conjunto de evaluación es pequeño y usa los mismos datos ficticios, así que los resultados orientan pero no reemplazan pruebas con usuarios reales.
+- La evaluación de respuestas busca palabras clave esperadas. No detecta todos los matices de una respuesta incorrecta.
+- Si la búsqueda no recupera la entrada correcta, el modelo puede responder con información de otro documento cercano.
+- Cada pregunta se responde de forma independiente, sin memoria de la conversación.
+
+## Pruebas
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```

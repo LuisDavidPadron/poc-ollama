@@ -1,0 +1,425 @@
+[
+  {
+    "question": "¿Cuánto me sale arrendar una bici eléctrica por mes?",
+    "expected": [
+      "plan-mensual"
+    ],
+    "baseline_expected": [
+      "plan-mensual",
+      "plan-mensual-2"
+    ],
+    "answer_contains_any": [
+      "39.990",
+      "39,990"
+    ]
+  },
+  {
+    "question": "¿Me hacen rebaja si pago doce meses juntos?",
+    "expected": [
+      "plan-anual"
+    ],
+    "baseline_expected": [
+      "plan-anual"
+    ],
+    "answer_contains_any": [
+      "15"
+    ]
+  },
+  {
+    "question": "¿Tengo que dejar plata en garantía?",
+    "expected": [
+      "plan-deposito"
+    ],
+    "baseline_expected": [
+      "plan-deposito"
+    ],
+    "answer_contains_any": [
+      "50.000",
+      "50,000",
+      "depósito"
+    ]
+  },
+  {
+    "question": "¿Qué día me descuentan la cuota?",
+    "expected": [
+      "pagos-cobro"
+    ],
+    "baseline_expected": [
+      "pagos-cobro"
+    ],
+    "answer_contains_any": [
+      "fecha",
+      "mismo día",
+      "contrata"
+    ]
+  },
+  {
+    "question": "¿Dónde veo las boletas de lo que he pagado?",
+    "expected": [
+      "pagos-comprobante"
+    ],
+    "baseline_expected": [
+      "pagos-comprobante"
+    ],
+    "answer_contains_any": [
+      "pagos"
+    ]
+  },
+  {
+    "question": "¿Puedo pagar en efectivo?",
+    "expected": [
+      "pagos-medios"
+    ],
+    "baseline_expected": [
+      "pagos-medios",
+      "pagos-medios-2"
+    ],
+    "answer_contains_any": [
+      "no acepta",
+      "no puedes",
+      "no se puede",
+      "no es posible",
+      "no, "
+    ]
+  },
+  {
+    "question": "¿Hasta dónde llego antes de quedarme sin energía?",
+    "expected": [
+      "bici-autonomia"
+    ],
+    "baseline_expected": [
+      "bici-autonomia"
+    ],
+    "answer_contains_any": [
+      "60"
+    ]
+  },
+  {
+    "question": "¿Cuántas horas hay que enchufar la batería?",
+    "expected": [
+      "bici-carga"
+    ],
+    "baseline_expected": [
+      "bici-carga"
+    ],
+    "answer_contains_any": [
+      "4",
+      "cuatro"
+    ]
+  },
+  {
+    "question": "¿A qué velocidad deja de ayudar el motor?",
+    "expected": [
+      "bici-velocidad"
+    ],
+    "baseline_expected": [
+      "bici-velocidad"
+    ],
+    "answer_contains_any": [
+      "25"
+    ]
+  },
+  {
+    "question": "¿Cuál es el peso máximo que aguanta?",
+    "expected": [
+      "bici-peso"
+    ],
+    "baseline_expected": [
+      "bici-peso"
+    ],
+    "answer_contains_any": [
+      "110"
+    ]
+  },
+  {
+    "question": "¿Qué cosas trae la bicicleta?",
+    "expected": [
+      "servicio-incluye"
+    ],
+    "baseline_expected": [
+      "servicio-incluye"
+    ],
+    "answer_contains_any": [
+      "casco"
+    ]
+  },
+  {
+    "question": "Tengo 17 años, ¿puedo contratar?",
+    "expected": [
+      "registro-requisitos"
+    ],
+    "baseline_expected": [
+      "registro-requisitos"
+    ],
+    "answer_contains_any": [
+      "18"
+    ]
+  },
+  {
+    "question": "¿Cuáles son los pasos para inscribirme?",
+    "expected": [
+      "registro-pasos"
+    ],
+    "baseline_expected": [
+      "registro-pasos"
+    ],
+    "answer_contains_any": [
+      "identidad",
+      "plan"
+    ]
+  },
+  {
+    "question": "¿Funciona en mi ciudad?",
+    "expected": [
+      "registro-cobertura"
+    ],
+    "baseline_expected": [
+      "registro-cobertura"
+    ],
+    "answer_contains_any": [
+      "puerto ejemplo"
+    ]
+  },
+  {
+    "question": "¿Cuántos días tardan en traerme la bici?",
+    "expected": [
+      "entrega-plazo"
+    ],
+    "baseline_expected": [
+      "entrega-plazo"
+    ],
+    "answer_contains_any": [
+      "2",
+      "dos"
+    ]
+  },
+  {
+    "question": "¿Cobran por el despacho?",
+    "expected": [
+      "entrega-costo"
+    ],
+    "baseline_expected": [
+      "entrega-costo"
+    ],
+    "answer_contains_any": [
+      "gratis",
+      "gratuita",
+      "sin costo",
+      "no"
+    ]
+  },
+  {
+    "question": "Puse mal mi domicilio al pedirla",
+    "expected": [
+      "entrega-cambio"
+    ],
+    "baseline_expected": [
+      "entrega-cambio"
+    ],
+    "answer_contains_any": [
+      "ayuda@example.com",
+      "600"
+    ]
+  },
+  {
+    "question": "¿Cómo prendo la bicicleta la primera vez?",
+    "expected": [
+      "uso-desbloqueo"
+    ],
+    "baseline_expected": [
+      "uso-desbloqueo"
+    ],
+    "answer_contains_any": [
+      "bluetooth",
+      "manubrio"
+    ]
+  },
+  {
+    "question": "¿Se puede andar cuando llueve?",
+    "expected": [
+      "uso-lluvia"
+    ],
+    "baseline_expected": [
+      "uso-lluvia"
+    ],
+    "answer_contains_any": [
+      "lluvia",
+      "llueve"
+    ]
+  },
+  {
+    "question": "¿Dónde reviso los viajes que he hecho?",
+    "expected": [
+      "uso-app"
+    ],
+    "baseline_expected": [
+      "uso-app"
+    ],
+    "answer_contains_any": [
+      "app",
+      "aplicación"
+    ]
+  },
+  {
+    "question": "¿Con qué frecuencia le hacen service?",
+    "expected": [
+      "mantencion-frecuencia"
+    ],
+    "baseline_expected": [
+      "mantencion-frecuencia"
+    ],
+    "answer_contains_any": [
+      "3 meses",
+      "tres meses"
+    ]
+  },
+  {
+    "question": "Se me desinfló la rueda trasera",
+    "expected": [
+      "mantencion-pinchazo"
+    ],
+    "baseline_expected": [
+      "mantencion-pinchazo"
+    ],
+    "answer_contains_any": [
+      "soporte",
+      "técnico"
+    ]
+  },
+  {
+    "question": "La bici no anda, ¿me dan otra?",
+    "expected": [
+      "mantencion-falla"
+    ],
+    "baseline_expected": [
+      "mantencion-falla"
+    ],
+    "answer_contains_any": [
+      "reemplazo",
+      "48"
+    ]
+  },
+  {
+    "question": "Me sustrajeron la bicicleta",
+    "expected": [
+      "seguro-robo"
+    ],
+    "baseline_expected": [
+      "seguro-robo"
+    ],
+    "answer_contains_any": [
+      "denuncia"
+    ]
+  },
+  {
+    "question": "¿Soy responsable si la dejé sin candado y la dañaron?",
+    "expected": [
+      "seguro-danos"
+    ],
+    "baseline_expected": [
+      "seguro-danos"
+    ],
+    "answer_contains_any": [
+      "usuario",
+      "responsable",
+      "pagas",
+      "pagar"
+    ]
+  },
+  {
+    "question": "¿Cómo dejo de usar el servicio?",
+    "expected": [
+      "cancelacion-plan"
+    ],
+    "baseline_expected": [
+      "cancelacion-plan"
+    ],
+    "answer_contains_any": [
+      "app",
+      "cuenta"
+    ]
+  },
+  {
+    "question": "¿Me reintegran el pago si me arrepiento a los tres días?",
+    "expected": [
+      "cancelacion-reembolso"
+    ],
+    "baseline_expected": [
+      "cancelacion-reembolso"
+    ],
+    "answer_contains_any": [
+      "7 días",
+      "reembols",
+      "sí"
+    ]
+  },
+  {
+    "question": "¿Tengo que ir a devolverla a una tienda?",
+    "expected": [
+      "cancelacion-retiro"
+    ],
+    "baseline_expected": [
+      "cancelacion-retiro"
+    ],
+    "answer_contains_any": [
+      "retira",
+      "no"
+    ]
+  },
+  {
+    "question": "Quiero actualizar mi tarjeta de crédito",
+    "expected": [
+      "cuenta-cambiar-tarjeta"
+    ],
+    "baseline_expected": [
+      "cuenta-cambiar-tarjeta"
+    ],
+    "answer_contains_any": [
+      "actualizar tarjeta",
+      "pagos"
+    ]
+  },
+  {
+    "question": "¿Atienden soporte los sábados?",
+    "expected": [
+      "soporte-contacto"
+    ],
+    "baseline_expected": [
+      "soporte-contacto"
+    ],
+    "answer_contains_any": [
+      "sábado",
+      "sí"
+    ]
+  },
+  {
+    "question": "¿Cuál es la tasa de interés de un crédito hipotecario?",
+    "expected": [],
+    "baseline_expected": []
+  },
+  {
+    "question": "¿Qué tiempo hará mañana en Santiago?",
+    "expected": [],
+    "baseline_expected": []
+  },
+  {
+    "question": "¿Cómo preparo pan amasado?",
+    "expected": [],
+    "baseline_expected": []
+  },
+  {
+    "question": "¿Quién ganó el mundial de fútbol de 2010?",
+    "expected": [],
+    "baseline_expected": []
+  },
+  {
+    "question": "¿Cuántas calorías tiene una manzana?",
+    "expected": [],
+    "baseline_expected": []
+  },
+  {
+    "question": "¿Qué libros escribió Gabriel García Márquez?",
+    "expected": [],
+    "baseline_expected": []
+  }
+]

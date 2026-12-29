@@ -1,135 +1,137 @@
 import os
+from contextlib import asynccontextmanager
 
-# Configure Ollama client to use internal port BEFORE importing ollama
-# Ollama service runs on 11435 internally, FastAPI on 11434
-if "OLLAMA_HOST" not in os.environ:
-    os.environ["OLLAMA_HOST"] = "127.0.0.1:11435"
+# Ollama escucha en el puerto interno 11435 y FastAPI en el 11434.
+os.environ.setdefault("OLLAMA_HOST", "127.0.0.1:11435")
 
-from fastapi import FastAPI, HTTPException
+import ollama
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from typing import List, Optional
-from ollama import chat
-import chromadb
-from chromadb.utils import embedding_functions
+from pydantic import BaseModel, Field
 
-SYSTEM = """Eres el asistente oficial de Compraquí, la solución de pagos de BancoEstado.
+from retrieval import Passage, Retriever, load_chunks
+
+MODEL = os.getenv("CHAT_MODEL", "poc-sitebot")
+DEFAULT_K = 3
+MAX_K = 5
+MAX_NEW_TOKENS = 150
+DEBUG_CONTEXT = os.getenv("DEBUG_CONTEXT", "false").lower() == "true"
+FALLBACK = "Para más información visita example.com/ciclopuente"
+
+SYSTEM = f"""Eres el asistente de Ciclopuente, un servicio ficticio de arriendo de bicicletas eléctricas.
 
 INSTRUCCIONES:
 1. Lee el CONTEXTO proporcionado cuidadosamente.
-2. RESPONDE usando la información del contexto.
-3. Mantén la respuesta corta (1-3 oraciones).
+2. Responde usando la información del contexto, aunque la pregunta use otras palabras. Razona sobre los datos disponibles; por ejemplo, una pregunta de sí o no se responde con la regla que aparece en el contexto.
+3. Mantén la respuesta corta (1-3 oraciones) y en español.
 4. No inventes información.
-5. Si el contexto no contiene la respuesta, responde: "Para más información visita www.compraqui.cl"
+5. Si la pregunta no es sobre Ciclopuente o el contexto no habla de ese tema, responde únicamente: "{FALLBACK}"
 """
-
-embedder = embedding_functions.SentenceTransformerEmbeddingFunction(
-    model_name="all-MiniLM-L6-v2"
-)
-client = chromadb.PersistentClient(path="./chroma_db")
-col = client.get_or_create_collection("site", embedding_function=embedder)
-
-app = FastAPI(title="Ollama API", version="1.0.0")
-
-# Configure CORS
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins. For production, specify exact origins: ["https://example.com"]
-    allow_credentials=False,  # Must be False when using allow_origins=["*"]
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],  # Explicitly include OPTIONS for preflight
-    allow_headers=["*"],  # Allows all headers
-)
-
-# Get default model from environment variable
-DEFAULT_MODEL = os.getenv("MODEL", "gemma:2b")
 
 
 class Message(BaseModel):
     role: str
-    content: str
+    content: str = Field(max_length=1000)
 
 
 class ChatRequest(BaseModel):
-    model: Optional[str] = "poc-sitebot"
-    messages: List[Message]
-    stream: Optional[bool] = False
-    k: int = 2
+    messages: list[Message] = Field(min_length=1, max_length=20)
+    k: int = Field(default=DEFAULT_K, ge=1, le=MAX_K)
+
+
+class Source(BaseModel):
+    id: str
+    title: str
+    url: str
 
 
 class ChatResponse(BaseModel):
-    model: str
-    message: dict
-    done: bool = True
+    answer: str
+    sources: list[Source]
+    debug_context: str | None = None
+
+
+def build_context(passages: list[Passage]) -> str:
+    if not passages:
+        return "(sin contexto recuperado)"
+    return "\n".join(f"- {p.title} {p.text}" for p in passages)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    app.state.retriever = Retriever(load_chunks())
+    yield
+
+
+app = FastAPI(title="RAG Ciclopuente", version="2.0.0", lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o for o in os.getenv("CORS_ORIGINS", "*").split(",") if o],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 @app.get("/")
-async def root():
+def root():
     return {
-        "message": "Ollama API is running",
-        "default_model": DEFAULT_MODEL,
+        "message": "RAG Ciclopuente en funcionamiento",
+        "model": MODEL,
+        "documents": len(app.state.retriever.chunks),
         "endpoints": {
-            "/chat": "POST - Send chat messages",
-            "/models": "GET - List available models",
-            "/health": "GET - Health check"
-        }
+            "/chat-with-context": "POST - Responde una pregunta usando los documentos",
+            "/models": "GET - Lista los modelos instalados",
+            "/health": "GET - Estado del servicio",
+        },
     }
 
 
 @app.get("/health")
-async def health():
-    return {"status": "healthy", "service": "ollama-api"}
+def health():
+    return {"status": "healthy", "service": "rag-ciclopuente"}
 
 
 @app.get("/models")
-async def list_models():
-    """List available Ollama models"""
+def list_models():
     try:
-        from ollama import list as ollama_list
-        models = ollama_list()
-        return {"models": [{"name": m["model"]} for m in models.get("models", [])]}
+        models = ollama.list()
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error listing models: {str(e)}")
+        raise HTTPException(status_code=503, detail="Ollama no está disponible") from e
+    return {"models": [{"name": m.model} for m in models.models]}
 
-@app.post("/chat-with-context")
-async def chat_route(req: ChatRequest):
-    user_msg = req.messages[-1].content if req.messages else ""
-    try:
-        res = col.query(query_texts=[user_msg], n_results=req.k)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error en retrieval: {e}")
 
-    ctx = []
-    for txt, meta in zip(res["documents"][0], res["metadatas"][0]):
-        ctx.append(f"- {txt[:300]} (fuente: {meta.get('url','')})")
-    context_block = "\n".join(ctx) or "(sin contexto recuperado)"
+@app.post("/chat-with-context", response_model=ChatResponse, response_model_exclude_none=True)
+@app.post("/chat", response_model=ChatResponse, response_model_exclude_none=True)
+@app.post("/api/chat", response_model=ChatResponse, response_model_exclude_none=True)
+def chat_with_context(req: ChatRequest, request: Request):
+    question = req.messages[-1].content.strip()
+    if not question:
+        raise HTTPException(status_code=422, detail="La pregunta está vacía")
 
+    passages = request.app.state.retriever.search(question, k=req.k)
+    context = build_context(passages)
     prompt = [
         {"role": "system", "content": SYSTEM},
-        {"role": "system", "content": f"Contexto:\n{context_block}"},
-        {"role": "user", "content": user_msg},
+        {"role": "user", "content": f"CONTEXTO:\n{context}\n\nPREGUNTA: {question}"},
     ]
     try:
-        out = chat(model=req.model, messages=prompt, options={"num_predict": 150})
+        out = ollama.chat(model=MODEL, messages=prompt, options={"num_predict": MAX_NEW_TOKENS})
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Ollama error: {e}")
+        raise HTTPException(status_code=503, detail="No se pudo generar la respuesta") from e
 
-    return {
-        "answer": out.message.content,
-        "sources": [m.get("url") for m in res["metadatas"][0] if m.get("url")],
-        "debug_context": context_block,
-    }
+    answer = out.message.content.strip()
+    if answer.strip('" .') == FALLBACK:
+        passages = []
+    return ChatResponse(
+        answer=answer,
+        sources=[Source(id=p.id, title=p.title, url=p.url) for p in passages],
+        debug_context=context if DEBUG_CONTEXT else None,
+    )
 
-@app.post("/chat", response_model=ChatResponse)
-async def chat_endpoint(request: ChatRequest):
-    """Alternative endpoint for chat"""
-    return await chat_route(request)
-
-@app.post("/api/chat")
-async def api_chat(request: ChatRequest):
-    """Alternative endpoint for chat"""
-    return await chat_endpoint(request)
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=11434)
 
+    uvicorn.run(app, host="0.0.0.0", port=11434)
